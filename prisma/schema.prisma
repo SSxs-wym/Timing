@@ -1,0 +1,202 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum TaskType {
+  HOMEWORK
+  REVIEW
+  EXAM_PREPARATION
+  ONLINE_COURSE
+  PRACTICE
+  READING
+  GENERAL_TODO
+}
+
+enum TaskStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+  PARTIALLY_COMPLETED
+  NOT_COMPLETED
+  POSTPONED
+}
+
+enum GoalType {
+  EXAM
+  COURSE
+  SKILL
+  PROJECT
+  GENERAL
+}
+
+enum ResourceType {
+  ONLINE_COURSE
+  TEXTBOOK
+  HANDOUT
+  QUESTION_BANK
+  PAST_PAPER
+  VIDEO_PLAYLIST
+}
+
+enum ResourceRating {
+  SUITABLE
+  TOO_HARD
+  TOO_EASY
+  NOT_USEFUL
+}
+
+enum FocusMode {
+  FOCUS_TIMER
+  POMODORO
+}
+
+model UserPreference {
+  id                            String   @id @default(cuid())
+  wakeUpTime                    String
+  sleepTime                     String
+  napTime                       String?
+  availableStudyTimeRanges      String
+  preferredFocusMinutes         Int
+  preferredBreakMinutes         Int
+  dailyMaxStudyMinutes          Int
+  difficultTasksAllowedAtNight  Boolean  @default(false)
+  sleepReportReminderOffsetMins Int      @default(30)
+  weakSubjects                  String
+  preferredStudyModes           String
+  createdAt                     DateTime @default(now())
+  updatedAt                     DateTime @updatedAt
+}
+
+model Task {
+  id               String            @id @default(cuid())
+  title            String
+  description      String?
+  type             TaskType
+  subject          String?
+  deadline         DateTime?
+  estimatedMinutes Int?
+  priority         Int               @default(3)
+  urgency          Int               @default(3)
+  deferrable       Boolean           @default(true)
+  status           TaskStatus        @default(NOT_STARTED)
+  tags             String
+  goalId           String?
+  resourceId       String?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  goal             Goal?             @relation(fields: [goalId], references: [id], onDelete: SetNull)
+  resource         LearningResource? @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+  planItems        PlanItem[]
+  focusRecords     FocusRecord[]
+}
+
+model Course {
+  id          String     @id @default(cuid())
+  name        String
+  dayOfWeek   Int
+  startTime   String
+  endTime     String
+  location    String?
+  teacherNote String?
+  repeatRule  String
+  isProtected Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  planItems   PlanItem[]
+}
+
+model Goal {
+  id                    String             @id @default(cuid())
+  name                  String
+  type                  GoalType
+  deadline              DateTime?
+  currentLevel          String?
+  targetOutcome         String
+  dailyAvailableMinutes Int?
+  relatedSubjects       String
+  weakAreas             String
+  generatedStages       String
+  generatedDailyTasks   String
+  progress              Int                @default(0)
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+  tasks                 Task[]
+  resources             LearningResource[]
+  planItems             PlanItem[]
+}
+
+model LearningResource {
+  id              String          @id @default(cuid())
+  name            String
+  type            ResourceType
+  subject         String?
+  goalId          String?
+  link            String?
+  totalDuration   Int?
+  totalPages      Int?
+  totalQuestions  Int?
+  currentProgress String
+  rating          ResourceRating?
+  includedInPlan  Boolean         @default(false)
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  goal            Goal?           @relation(fields: [goalId], references: [id], onDelete: SetNull)
+  tasks           Task[]
+  planItems       PlanItem[]
+}
+
+model PlanItem {
+  id               String            @id @default(cuid())
+  title            String
+  startTime        DateTime
+  endTime          DateTime
+  taskId           String?
+  courseId         String?
+  goalId           String?
+  resourceId       String?
+  plannedMinutes   Int
+  actualMinutes    Int?
+  completionStatus TaskStatus        @default(NOT_STARTED)
+  aiGenerated      Boolean           @default(false)
+  userNote         String?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  task             Task?             @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  course           Course?           @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  goal             Goal?             @relation(fields: [goalId], references: [id], onDelete: SetNull)
+  resource         LearningResource? @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+}
+
+model FocusRecord {
+  id              String    @id @default(cuid())
+  taskId          String?
+  startTime       DateTime
+  endTime         DateTime
+  durationMinutes Int
+  mode            FocusMode
+  completionNote  String?
+  createdAt       DateTime  @default(now())
+  task            Task?     @relation(fields: [taskId], references: [id], onDelete: SetNull)
+}
+
+model DailyReport {
+  id                          String   @id @default(cuid())
+  date                        DateTime @unique
+  plannedTaskCount            Int
+  completedTaskCount          Int
+  partiallyCompletedTaskCount Int
+  notCompletedTaskCount       Int
+  focusMinutes                Int
+  studyTimeBySubject          String
+  pushedForwardGoals          String
+  delayedTasks                String
+  executionIssues             String
+  aiSuggestionsForTomorrow    String
+  createdAt                   DateTime @default(now())
+  updatedAt                   DateTime @updatedAt
+}

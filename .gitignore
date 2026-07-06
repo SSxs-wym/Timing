@@ -1,9 +1,13 @@
 node_modules/
+.next/
+.pnpm-store/
 .venv/
 __pycache__/
 .env
 dist/
 build/
+prisma/*.db
+prisma/*.db-journal
 .DS_Store
 .vscode/
 .idea/
