@@ -2,7 +2,8 @@
 
 Timing is a personal study planning and schedule management app. Module 1 sets up
 the Next.js foundation, local SQLite data model, seed data, read-only pages, and
-basic API routes.
+basic API routes. Module 2 adds a usable task pool for creating, editing,
+deleting, filtering, sorting, and updating study tasks.
 
 ## Tech Stack
 
@@ -73,8 +74,9 @@ Open http://localhost:3000.
 - `/settings`
 - `/api/health`
 - `/api/tasks`
+- `/api/tasks/[id]`
 
-## Module 1 Scope
+## Implemented Scope
 
 Implemented:
 
@@ -83,13 +85,20 @@ Implemented:
 - Prisma + SQLite schema
 - Repeatable seed data
 - Simple Zod schemas for health and task list responses
-- Read-only dashboard and placeholder module pages
+- Read-only dashboard and placeholder non-task module pages
 - `GET /api/health`
 - `GET /api/tasks`
+- `POST /api/tasks`
+- `PATCH /api/tasks/[id]`
+- `DELETE /api/tasks/[id]`
+- Task creation, editing, deletion, status updates, filtering, and sorting
 
 Not implemented yet:
 
-- Full CRUD
 - AI integration
 - Dynamic scheduling
 - Login, permissions, multi-user features, payment, or cloud sync
+- Course CRUD
+- Reminder notifications
+- Today plan generation
+- Focus timer and Pomodoro workflows

@@ -86,10 +86,12 @@ model Task {
   status           TaskStatus        @default(NOT_STARTED)
   tags             String
   goalId           String?
+  courseId         String?
   resourceId       String?
   createdAt        DateTime          @default(now())
   updatedAt        DateTime          @updatedAt
   goal             Goal?             @relation(fields: [goalId], references: [id], onDelete: SetNull)
+  course           Course?           @relation(fields: [courseId], references: [id], onDelete: SetNull)
   resource         LearningResource? @relation(fields: [resourceId], references: [id], onDelete: SetNull)
   planItems        PlanItem[]
   focusRecords     FocusRecord[]
@@ -107,6 +109,7 @@ model Course {
   isProtected Boolean    @default(true)
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
+  tasks       Task[]
   planItems   PlanItem[]
 }
 

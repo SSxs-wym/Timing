@@ -97,6 +97,7 @@ async function main() {
     where: { id: "task-advanced-math-homework" },
     update: {
       status: "NOT_STARTED",
+      courseId: null,
     },
     create: {
       id: "task-advanced-math-homework",
@@ -112,6 +113,7 @@ async function main() {
       status: "NOT_STARTED",
       tags: JSON.stringify(["homework", "math"]),
       goalId: "goal-finals-review",
+      courseId: null,
       resourceId: null,
       createdAt: seededAt,
     },
@@ -121,6 +123,7 @@ async function main() {
     where: { id: "task-physics-review" },
     update: {
       status: "IN_PROGRESS",
+      courseId: "course-physics",
     },
     create: {
       id: "task-physics-review",
@@ -135,6 +138,7 @@ async function main() {
       deferrable: true,
       status: "IN_PROGRESS",
       tags: JSON.stringify(["review", "physics"]),
+      courseId: "course-physics",
       createdAt: seededAt,
     },
   });

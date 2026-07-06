@@ -1,5 +1,14 @@
+import type { Prisma } from "@prisma/client";
+
 import { prisma } from "@/lib/prisma";
-import { taskListResponseSchema, type TaskListItem } from "@/lib/schemas/task";
+import {
+  taskListQuerySchema,
+  taskListResponseSchema,
+  type TaskCreateInput,
+  type TaskListItem,
+  type TaskListQuery,
+  type TaskUpdateInput,
+} from "@/lib/schemas/task";
 
 function parseTags(tags: string): string[] {
   try {
@@ -24,6 +33,7 @@ type DbTask = {
   status: TaskListItem["status"];
   tags: string;
   goalId: string | null;
+  courseId: string | null;
   resourceId: string | null;
   createdAt: Date;
   updatedAt: Date;
@@ -39,12 +49,72 @@ export function serializeTask(task: DbTask): TaskListItem {
   };
 }
 
-export async function getTaskList() {
+export function buildTaskWhere(query: TaskListQuery): Prisma.TaskWhereInput {
+  return {
+    status: query.status,
+    type: query.type,
+    subject: query.subject ? { contains: query.subject } : undefined,
+    courseId: query.courseId,
+    deferrable: query.deferrable,
+    OR: query.q
+      ? [
+          { title: { contains: query.q } },
+          { description: { contains: query.q } },
+          { subject: { contains: query.q } },
+        ]
+      : undefined,
+  };
+}
+
+export function toTaskMutationData(input: TaskCreateInput): Prisma.TaskUncheckedCreateInput;
+export function toTaskMutationData(input: TaskUpdateInput): Prisma.TaskUncheckedUpdateInput;
+export function toTaskMutationData(input: TaskCreateInput | TaskUpdateInput) {
+  const data: Record<string, unknown> = { ...input };
+
+  if ("deadline" in data) {
+    data.deadline = input.deadline ? new Date(input.deadline) : input.deadline;
+  }
+
+  if ("tags" in data) {
+    data.tags = input.tags ? JSON.stringify(input.tags) : undefined;
+  }
+
+  return data;
+}
+
+export async function getTaskList(input: unknown = {}) {
+  const query = taskListQuerySchema.parse(input);
   const tasks = await prisma.task.findMany({
-    orderBy: [{ deadline: "asc" }, { priority: "desc" }, { urgency: "desc" }],
+    where: buildTaskWhere(query),
+    orderBy: [{ [query.sort]: query.order }, { createdAt: "desc" }],
   });
 
   return taskListResponseSchema.parse({
     tasks: tasks.map(serializeTask),
   });
+}
+
+export async function createTask(input: TaskCreateInput) {
+  const task = await prisma.task.create({
+    data: toTaskMutationData(input),
+  });
+
+  return serializeTask(task);
+}
+
+export async function updateTask(id: string, input: TaskUpdateInput) {
+  const task = await prisma.task.update({
+    where: { id },
+    data: toTaskMutationData(input),
+  });
+
+  return serializeTask(task);
+}
+
+export async function deleteTask(id: string) {
+  await prisma.task.delete({
+    where: { id },
+  });
+
+  return { id, deleted: true };
 }
