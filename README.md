@@ -6,7 +6,8 @@ basic API routes. Module 2 adds a usable task pool for creating, editing,
 deleting, filtering, sorting, and updating study tasks. Module 3 adds fixed
 weekly courses and local personal rhythm settings. Module 4 adds manual today
 plan items and a simple weekly calendar view. Module 5 adds a local focus timer,
-Pomodoro mode, task binding, and saved focus records.
+Pomodoro mode, task binding, and saved focus records. Module 6 adds manual study
+goals and a learning resource library.
 
 ## Tech Stack
 
@@ -84,6 +85,10 @@ Open http://localhost:3000.
 - `/api/plan-items`
 - `/api/plan-items/[id]`
 - `/api/focus-records`
+- `/api/goals`
+- `/api/goals/[id]`
+- `/api/resources`
+- `/api/resources/[id]`
 
 ## Implemented Scope
 
@@ -109,10 +114,17 @@ Implemented:
   calendar view
 - Local focus timer, Pomodoro mode, task-bound focus recording, today's focus
   summary, and focus record history
+- Goal creation, editing, deletion, progress tracking, and resource/task summary
+  counts
+- Learning resource creation, editing, deletion, filtering, goal linking, manual
+  progress, ratings, and included-in-plan flags
 
 Not implemented yet:
 
 - AI integration
+- AI goal breakdown or generated stages
+- Online course/resource search
+- Automatic resource duration detection
 - Dynamic scheduling
 - Login, permissions, multi-user features, payment, or cloud sync
 - Reminder notifications

@@ -57,6 +57,27 @@ async function main() {
     },
   });
 
+  await prisma.goal.upsert({
+    where: { id: "goal-cet6" },
+    update: {
+      progress: 12,
+    },
+    create: {
+      id: "goal-cet6",
+      name: "Prepare for CET-6 vocabulary and listening",
+      type: "EXAM",
+      deadline: new Date("2026-09-10T16:00:00.000Z"),
+      currentLevel: "Vocabulary base is uneven and listening speed feels high.",
+      targetOutcome: "Build a stable daily English routine and pass CET-6.",
+      dailyAvailableMinutes: 45,
+      relatedSubjects: JSON.stringify(["English", "Listening"]),
+      weakAreas: JSON.stringify(["Vocabulary", "Long conversation listening"]),
+      generatedStages: JSON.stringify([]),
+      generatedDailyTasks: JSON.stringify([]),
+      progress: 12,
+    },
+  });
+
   await prisma.learningResource.upsert({
     where: { id: "resource-math-question-bank" },
     update: {
@@ -70,6 +91,24 @@ async function main() {
       goalId: "goal-finals-review",
       totalQuestions: 320,
       currentProgress: "42/320 questions",
+      rating: "SUITABLE",
+      includedInPlan: true,
+    },
+  });
+
+  await prisma.learningResource.upsert({
+    where: { id: "resource-cet6-word-list" },
+    update: {
+      currentProgress: "120/1800 words",
+    },
+    create: {
+      id: "resource-cet6-word-list",
+      name: "CET-6 Core Word List",
+      type: "TEXTBOOK",
+      subject: "English",
+      goalId: "goal-cet6",
+      totalPages: 180,
+      currentProgress: "120/1800 words",
       rating: "SUITABLE",
       includedInPlan: true,
     },
