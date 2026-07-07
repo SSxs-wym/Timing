@@ -5,25 +5,26 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getCourseList } from "@/lib/courses";
+import { getFocusRecordList } from "@/lib/focus-records";
 import { getPlanItemList } from "@/lib/plan-items";
 import { getTaskList } from "@/lib/tasks";
 
 export default async function HomePage() {
   const todayDate = new Date().toISOString().slice(0, 10);
-  const [{ tasks }, { courses }, { planItems }] = await Promise.all([
+  const [{ tasks }, { courses }, { planItems }, { summary: focusSummary }] = await Promise.all([
     getTaskList(),
     getCourseList(),
     getPlanItemList({ date: todayDate }),
+    getFocusRecordList({ date: todayDate }),
   ]);
   const mustDoTasks = tasks.filter((task) => !task.deferrable).length;
-  const inProgressTasks = tasks.filter((task) => task.status === "IN_PROGRESS").length;
   const protectedCourses = courses.filter((course) => course.isProtected).length;
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6">
       <section className="flex flex-col gap-3">
         <Badge className="w-fit" variant="secondary">
-          Module 4 calendar
+          Module 5 focus
         </Badge>
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
@@ -33,8 +34,8 @@ export default async function HomePage() {
             </p>
           </div>
           <Button asChild variant="outline">
-            <Link href="/calendar">
-              Open calendar <ArrowRight className="h-4 w-4" />
+            <Link href="/focus">
+              Start focus <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
         </div>
@@ -43,7 +44,7 @@ export default async function HomePage() {
       <section className="grid gap-4 md:grid-cols-4">
         <MetricCard icon={CheckSquare} label="Tasks in pool" value={tasks.length.toString()} />
         <MetricCard icon={Target} label="Must-do tasks" value={mustDoTasks.toString()} />
-        <MetricCard icon={Clock} label="In progress" value={inProgressTasks.toString()} />
+        <MetricCard icon={Clock} label="Focus minutes" value={focusSummary.totalMinutes.toString()} />
         <MetricCard icon={CalendarDays} label="Today plan items" value={planItems.length.toString()} />
       </section>
 

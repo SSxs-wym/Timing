@@ -1,11 +1,23 @@
-import { PagePlaceholder } from "@/components/page-placeholder";
+import { FocusWorkbench } from "@/components/focus/focus-workbench";
+import { getFocusRecordList } from "@/lib/focus-records";
+import { getPreference } from "@/lib/preferences";
+import { getTaskList } from "@/lib/tasks";
 
-export default function FocusPage() {
+export default async function FocusPage() {
+  const todayDate = new Date().toISOString().slice(0, 10);
+  const [{ focusRecords, summary }, preference, { tasks }] = await Promise.all([
+    getFocusRecordList({ date: todayDate }),
+    getPreference(),
+    getTaskList({ sort: "deadline", order: "asc" }),
+  ]);
+
   return (
-    <PagePlaceholder
-      description="Focus timer and Pomodoro sessions are modeled now, with UI coming in Module 5."
-      items={["35 minutes focused yesterday", "Pomodoro mode placeholder", "Task binding placeholder"]}
-      title="Focus"
+    <FocusWorkbench
+      initialRecords={focusRecords}
+      initialSummary={summary}
+      preference={preference}
+      tasks={tasks}
+      todayDate={todayDate}
     />
   );
 }

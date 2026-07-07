@@ -5,7 +5,8 @@ the Next.js foundation, local SQLite data model, seed data, read-only pages, and
 basic API routes. Module 2 adds a usable task pool for creating, editing,
 deleting, filtering, sorting, and updating study tasks. Module 3 adds fixed
 weekly courses and local personal rhythm settings. Module 4 adds manual today
-plan items and a simple weekly calendar view.
+plan items and a simple weekly calendar view. Module 5 adds a local focus timer,
+Pomodoro mode, task binding, and saved focus records.
 
 ## Tech Stack
 
@@ -82,6 +83,7 @@ Open http://localhost:3000.
 - `/api/preferences`
 - `/api/plan-items`
 - `/api/plan-items/[id]`
+- `/api/focus-records`
 
 ## Implemented Scope
 
@@ -105,6 +107,8 @@ Implemented:
 - Manual plan item creation, editing, deletion, status updates, today timeline,
   current/next block summary, must-do/deferrable task lists, and simple weekly
   calendar view
+- Local focus timer, Pomodoro mode, task-bound focus recording, today's focus
+  summary, and focus record history
 
 Not implemented yet:
 
@@ -113,7 +117,8 @@ Not implemented yet:
 - Login, permissions, multi-user features, payment, or cloud sync
 - Reminder notifications
 - Automatic today plan generation
-- Focus timer and Pomodoro workflows
+- Advanced focus charts
+- Background or cross-device focus timer sync
 - Complex recurring course rules
 - Drag-and-drop course calendar
 - Monthly calendar view

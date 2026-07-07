@@ -202,6 +202,22 @@ async function main() {
     },
   });
 
+  await prisma.focusRecord.upsert({
+    where: { id: "focus-math-pomodoro" },
+    update: {
+      durationMinutes: 25,
+    },
+    create: {
+      id: "focus-math-pomodoro",
+      taskId: "task-advanced-math-homework",
+      startTime: new Date("2026-07-07T09:00:00.000Z"),
+      endTime: new Date("2026-07-07T09:25:00.000Z"),
+      durationMinutes: 25,
+      mode: "POMODORO",
+      completionNote: "Completed one focused problem-solving block.",
+    },
+  });
+
   await prisma.dailyReport.upsert({
     where: { date: new Date("2026-07-05T00:00:00.000Z") },
     update: {
