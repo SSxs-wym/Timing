@@ -1,11 +1,8 @@
-import { PagePlaceholder } from "@/components/page-placeholder";
+import { CourseSchedule } from "@/components/courses/course-schedule";
+import { getCourseList } from "@/lib/courses";
 
-export default function CoursesPage() {
-  return (
-    <PagePlaceholder
-      description="Fixed school courses and protected time blocks will live here."
-      items={["College Physics - Monday 10:00-11:40 - Protected", "Weekly schedule view placeholder"]}
-      title="Courses"
-    />
-  );
+export default async function CoursesPage() {
+  const { courses } = await getCourseList();
+
+  return <CourseSchedule courses={courses} />;
 }
