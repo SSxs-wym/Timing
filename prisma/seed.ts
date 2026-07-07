@@ -147,17 +147,42 @@ async function main() {
     where: { id: "plan-math-homework" },
     update: {
       completionStatus: "NOT_STARTED",
+      startTime: new Date("2026-07-07T09:00:00.000Z"),
+      endTime: new Date("2026-07-07T10:00:00.000Z"),
+      plannedMinutes: 60,
     },
     create: {
       id: "plan-math-homework",
       title: "Advanced Math Homework Part 1",
-      startTime: new Date("2026-07-06T11:00:00.000Z"),
-      endTime: new Date("2026-07-06T12:00:00.000Z"),
+      startTime: new Date("2026-07-07T09:00:00.000Z"),
+      endTime: new Date("2026-07-07T10:00:00.000Z"),
       taskId: "task-advanced-math-homework",
       goalId: "goal-finals-review",
       plannedMinutes: 60,
       completionStatus: "NOT_STARTED",
       aiGenerated: false,
+    },
+  });
+
+  await prisma.planItem.upsert({
+    where: { id: "plan-physics-review" },
+    update: {
+      completionStatus: "IN_PROGRESS",
+      startTime: new Date("2026-07-07T14:00:00.000Z"),
+      endTime: new Date("2026-07-07T14:45:00.000Z"),
+      plannedMinutes: 45,
+    },
+    create: {
+      id: "plan-physics-review",
+      title: "Review physics lecture notes",
+      startTime: new Date("2026-07-07T14:00:00.000Z"),
+      endTime: new Date("2026-07-07T14:45:00.000Z"),
+      taskId: "task-physics-review",
+      courseId: "course-physics",
+      plannedMinutes: 45,
+      completionStatus: "IN_PROGRESS",
+      aiGenerated: false,
+      userNote: "Summarize mechanics notes before dinner.",
     },
   });
 
