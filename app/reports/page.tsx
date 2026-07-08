@@ -1,11 +1,9 @@
-import { PagePlaceholder } from "@/components/page-placeholder";
+import { DailyReportWorkbench } from "@/components/reports/daily-report-workbench";
+import { getDailyReports } from "@/lib/reports";
 
-export default function ReportsPage() {
-  return (
-    <PagePlaceholder
-      description="Daily study report data is modeled for later AI-assisted reporting."
-      items={["2026-07-05 - 2 completed - 135 focused minutes", "Sleep-time report reminder placeholder"]}
-      title="Reports"
-    />
-  );
+export default async function ReportsPage() {
+  const todayDate = new Date().toISOString().slice(0, 10);
+  const { reports } = await getDailyReports();
+
+  return <DailyReportWorkbench reports={reports} todayDate={todayDate} />;
 }

@@ -10,6 +10,8 @@ Pomodoro mode, task binding, and saved focus records. Module 6 adds manual study
 goals and a learning resource library.
 Module 7 adds a local rule-based scheduling engine for generating today's plan
 and manually rescheduling the remaining day.
+Module 8 adds AI-assisted drafts, goal breakdowns, resource candidates, and
+daily study reports. AI writes are confirmation-based.
 
 ## Tech Stack
 
@@ -40,7 +42,13 @@ The default SQLite database URL is:
 
 ```env
 DATABASE_URL="file:./dev.db"
+OPENAI_API_KEY=""
+OPENAI_MODEL="gpt-5.5"
 ```
+
+`OPENAI_API_KEY` is required only for AI-assisted features. Without it, normal
+local planning features still work and AI endpoints return a configuration
+error.
 
 Generate Prisma Client and initialize the database:
 
@@ -93,6 +101,12 @@ Open http://localhost:3000.
 - `/api/resources/[id]`
 - `/api/schedule/today`
 - `/api/schedule/reschedule`
+- `/api/ai/task-draft`
+- `/api/ai/goal-draft`
+- `/api/ai/goal-breakdown`
+- `/api/ai/resource-recommendations`
+- `/api/reports`
+- `/api/reports/daily`
 
 ## Implemented Scope
 
@@ -126,13 +140,20 @@ Implemented:
   personal study rhythm
 - Manual remaining-day rescheduling with preview/commit flow and scheduling
   decision summaries
+- AI task and goal drafts that require user confirmation before saving
+- AI goal breakdown drafts that require user confirmation before writing to a
+  goal
+- AI resource candidates that require user selection before adding to the
+  library
+- Daily study report generation from plan items, focus records, and task
+  completion, with AI suggestions for tomorrow
 
 Not implemented yet:
 
-- AI integration
-- AI goal breakdown or generated stages
+- Always-on AI automation
+- Unconfirmed AI writes
 - AI natural language rescheduling
-- Online course/resource search
+- Live online course/resource search
 - Automatic resource duration detection
 - Fully optimized scheduling
 - Login, permissions, multi-user features, payment, or cloud sync

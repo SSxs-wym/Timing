@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
+import { TaskAiDraftCard } from "@/components/tasks/task-ai-draft-card";
 import type { CourseOption } from "@/lib/courses";
 import type { TaskListItem } from "@/lib/schemas/task";
 import { Badge } from "@/components/ui/badge";
@@ -219,6 +220,8 @@ export function TaskPool({ initialTasks, courses, filters }: TaskPoolProps) {
           </form>
         </CardContent>
       </Card>
+
+      <TaskAiDraftCard />
 
       <Card>
         <CardHeader>

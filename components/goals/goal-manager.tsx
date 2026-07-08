@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
+import { GoalAiAssistantCard } from "@/components/goals/goal-ai-assistant-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -96,6 +97,8 @@ export function GoalManager({ goals }: GoalManagerProps) {
       </div>
 
       {message ? <div className="rounded-md border bg-white px-3 py-2 text-sm">{message}</div> : null}
+
+      <GoalAiAssistantCard goals={goals} />
 
       <Card>
         <CardHeader>

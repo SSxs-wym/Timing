@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
+import { ResourceRecommendationCard } from "@/components/resources/resource-recommendation-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -111,6 +112,8 @@ export function ResourceLibrary({ filters, goals, resources }: ResourceLibraryPr
       </div>
 
       {message ? <div className="rounded-md border bg-white px-3 py-2 text-sm">{message}</div> : null}
+
+      <ResourceRecommendationCard goals={goals} />
 
       <Card>
         <CardHeader>
