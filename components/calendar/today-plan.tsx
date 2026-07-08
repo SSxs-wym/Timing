@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 
+import { ScheduleGenerator } from "@/components/calendar/schedule-generator";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -166,6 +167,8 @@ export function TodayPlan({
         <MetricCard label="Next" value={nextBlock ? `${nextBlock.startTime} ${nextBlock.title}` : "No next block"} />
         <MetricCard label="Must-do tasks" value={mustDoTasks.length.toString()} />
       </section>
+
+      <ScheduleGenerator todayDate={todayDate} />
 
       <section className="grid gap-4 lg:grid-cols-[1.2fr_1fr]">
         <Card>

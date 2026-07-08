@@ -8,6 +8,8 @@ weekly courses and local personal rhythm settings. Module 4 adds manual today
 plan items and a simple weekly calendar view. Module 5 adds a local focus timer,
 Pomodoro mode, task binding, and saved focus records. Module 6 adds manual study
 goals and a learning resource library.
+Module 7 adds a local rule-based scheduling engine for generating today's plan
+and manually rescheduling the remaining day.
 
 ## Tech Stack
 
@@ -89,6 +91,8 @@ Open http://localhost:3000.
 - `/api/goals/[id]`
 - `/api/resources`
 - `/api/resources/[id]`
+- `/api/schedule/today`
+- `/api/schedule/reschedule`
 
 ## Implemented Scope
 
@@ -118,17 +122,22 @@ Implemented:
   counts
 - Learning resource creation, editing, deletion, filtering, goal linking, manual
   progress, ratings, and included-in-plan flags
+- Rule-based today plan generation from open tasks, protected courses, and
+  personal study rhythm
+- Manual remaining-day rescheduling with preview/commit flow and scheduling
+  decision summaries
 
 Not implemented yet:
 
 - AI integration
 - AI goal breakdown or generated stages
+- AI natural language rescheduling
 - Online course/resource search
 - Automatic resource duration detection
-- Dynamic scheduling
+- Fully optimized scheduling
 - Login, permissions, multi-user features, payment, or cloud sync
 - Reminder notifications
-- Automatic today plan generation
+- Automatic background today plan generation
 - Advanced focus charts
 - Background or cross-device focus timer sync
 - Complex recurring course rules
